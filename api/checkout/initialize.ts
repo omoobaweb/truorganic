@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { randomUUID } from 'node:crypto';
-import { pool, requireDatabase, withTransaction } from '../_lib/db';
-import { body, fail, methodNotAllowed } from '../_lib/http';
+import { pool, requireDatabase, withTransaction } from '../../server/db';
+import { body, fail, methodNotAllowed } from '../../server/http';
 
 interface CheckoutInput {
   customerName?: string; customerEmail?: string; customerPhone?: string;
