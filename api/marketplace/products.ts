@@ -24,7 +24,7 @@ const productSelect = `
   FROM products p`;
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  res.setHeader('Cache-Control', req.method === 'GET' ? 's-maxage=60, stale-while-revalidate=300' : 'no-store');
+  res.setHeader('Cache-Control', req.method === 'GET' && req.query.admin !== '1' ? 's-maxage=60, stale-while-revalidate=300' : 'no-store');
   try {
     requireDatabase();
     if (req.method === 'GET') {
