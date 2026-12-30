@@ -22,7 +22,7 @@ const productSelect = `
            'quantityOnHand', i.quantity_on_hand, 'quantityReserved', i.quantity_reserved
          )) FROM product_variants v LEFT JOIN inventory i ON i.variant_id=v.id
            WHERE v.product_id=p.id AND v.is_active=TRUE), '[]'::json) AS variants
-  FROM products p`;
+  FROM products p LEFT JOIN categories c ON c.id=p.category_id`;
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader('Cache-Control', req.method === 'GET' && req.query.admin !== '1' ? 's-maxage=60, stale-while-revalidate=300' : 'no-store');
