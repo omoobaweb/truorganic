@@ -190,3 +190,19 @@
 .admin-banner{margin-bottom:18px}
 @media(max-width:850px){.admin-products-layout{grid-template-columns:1fr}.admin-list{order:2}}
 @media(max-width:600px){.admin-content{padding:30px 18px 60px}.admin-title{align-items:flex-start;flex-direction:column}.admin-stats{gap:7px}.admin-stats article{padding:12px;grid-template-columns:22px 1fr}.admin-stats span{font-size:9px}.admin-stats b{font-size:19px}.admin-product-form,.admin-list,.admin-orders{padding:16px}.admin-order-footer{flex-wrap:wrap}.admin-login-page{padding:18px}.admin-login-card{padding:25px}.admin-back{left:20px;top:20px}}
+
+
+.checkout-result-page{min-height:100vh;background:#f0f4ed;display:grid;place-items:center;padding:24px}
+.checkout-result-card{width:min(480px,100%);background:#fff;border:1px solid #e0e9de;border-radius:24px;padding:38px;text-align:center;box-shadow:0 24px 70px #174a3510;display:flex;align-items:center;flex-direction:column}
+.checkout-result-icon{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;margin-bottom:20px;background:#e5f2e2;color:var(--leaf)}
+.checkout-result-icon.failed,.checkout-result-icon.error{background:#f9e9e5;color:#a34c42}
+.checkout-result-icon.pending{background:#f7f1db;color:#94782d}
+.checkout-result-icon.checking{background:#e8eff8;color:#5475a8}
+.checkout-result-card>small{font-size:9px;font-weight:800;letter-spacing:.15em;color:var(--leaf)}
+.checkout-result-card h1{font:700 27px Manrope;color:var(--forest);letter-spacing:-.04em;margin:14px 0}
+.checkout-result-card>p{font-size:12px;line-height:1.8;color:#758078;margin:0 0 20px}
+.checkout-order-ref{width:100%;padding:13px;border-radius:10px;background:#f4f7f2;display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#748176;margin-bottom:20px}
+.checkout-order-ref b{color:var(--forest);overflow-wrap:anywhere}
+.checkout-result-card .button{gap:8px}
+.checkout-contact{font-size:10px;color:var(--forest);font-weight:700;margin-top:18px}
+@media(max-width:480px){.checkout-result-card{padding:28px 22px}}
