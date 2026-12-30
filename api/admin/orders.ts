@@ -4,7 +4,7 @@ import { requireAdmin } from '../_lib/auth';
 import { body, fail, methodNotAllowed } from '../_lib/http';
 
 interface UpdateInput { id?: string; status?: string; trackingReference?: string; carrier?: string; notes?: string }
-const allowed = new Set(['processing','ready_for_dispatch','shipped','delivered','cancelled']);
+const allowed = new Set(['processing','ready_for_dispatch','shipped','delivered']);
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader('Cache-Control','no-store');
@@ -25,7 +25,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (req.method === 'PATCH') {
       const input = body<UpdateInput>(req);
       if (!input.id || !input.status || !allowed.has(input.status)) return res.status(422).json({ error: 'A valid order ID and fulfilment status are required.' });
-      const result = await pool.query('UPDATE orders SET status=$2, updated_at=now() WHERE id=$1 RETURNING id', [input.id,input.status]);
+      const result = await pool.query('UPDATE orders SET status=$2, updated_at=now() WHERE id=$1 AND payment_status='paid' RETURNING id', [input.id,input.status]);
       if (!result.rowCount) return res.status(404).json({ error: 'Order not found.' });
       if (input.trackingReference || input.carrier || input.notes) {
         await pool.query(`INSERT INTO shipments(order_id, carrier, tracking_reference, status, notes)
