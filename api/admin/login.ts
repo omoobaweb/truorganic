@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import bcrypt from 'bcryptjs';
-import { issueAdminToken } from '../_lib/auth';
-import { body, fail, methodNotAllowed, safeEqual } from '../_lib/http';
+import { issueAdminToken } from '../../server/auth';
+import { body, fail, methodNotAllowed, safeEqual } from '../../server/http';
 
 interface LoginInput { email?: string; password?: string }
 
