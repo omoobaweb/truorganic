@@ -38,7 +38,7 @@ export default function AdminDashboard(){
   }
   function logout(){sessionStorage.removeItem(TOKEN_KEY);setToken('');setProducts([]);setOrders([]);}
   function resetForm(){setEditing(null);setForm({name:'',slug:'',shortDescription:'',description:'',price:'',stock:'0',sku:'',imageUrl:'',status:'draft'});}
-  function edit(product:MarketplaceProduct){const variant=product.variants?.[0];setEditing(product.id);setForm({name:product.name,slug:product.slug,shortDescription:product.shortDescription||'',description:product.description||'',price:variant?(variant.priceMinor/100).toFixed(2):'',stock:String(variant?.availableQuantity??0),sku:variant?.sku||'',imageUrl:product.imageUrl||'',status:product.status});window.scrollTo({top:0,behavior:'smooth'});}
+  function edit(product:MarketplaceProduct){const variant=product.variants?.[0];setEditing(product.id);setForm({name:product.name,slug:product.slug,shortDescription:product.shortDescription||'',description:product.description||'',price:variant?(variant.priceMinor/100).toFixed(2):'',stock:String(variant?.quantityOnHand??variant?.availableQuantity??0),sku:variant?.sku||'',imageUrl:product.imageUrl||'',status:product.status});window.scrollTo({top:0,behavior:'smooth'});}
   async function saveProduct(event:FormEvent){
     event.preventDefault();setBusy(true);setError('');
     try{
