@@ -5,7 +5,7 @@ export function getPool(): Pool {
  if (!globalThis.truorganicPool) {
   globalThis.truorganicPool = new Pool({
    connectionString: process.env.DATABASE_URL,
-   ssl: process.env.DATABASE_SSL === "false" ? false : { rejectUnauthorized: false },
+   ssl: process.env.DATABASE_SSL === "false" ? false : { rejectUnauthorized: process.env.DATABASE_SSL_REJECT_UNAUTHORIZED !== "false" },
    max: 5, idleTimeoutMillis: 10000, connectionTimeoutMillis: 5000, application_name: "truorganic-marketplace"
   });
   globalThis.truorganicPool.on("error", error => console.error("Unexpected PostgreSQL pool error", error));
