@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { pool, requireDatabase, withTransaction } from '../_lib/db';
-import { methodNotAllowed } from '../_lib/http';
+import { pool, requireDatabase, withTransaction } from '../../server/db';
+import { methodNotAllowed } from '../../server/http';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader('Cache-Control','no-store');
