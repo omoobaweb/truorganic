@@ -18,7 +18,8 @@ const productSelect = `
          COALESCE((SELECT json_agg(json_build_object(
            'id', v.id, 'sku', v.sku, 'name', v.name, 'priceMinor', v.price_minor,
            'compareAtPriceMinor', v.compare_at_price_minor, 'currency', v.currency,
-           'availableQuantity', GREATEST(i.quantity_on_hand-i.quantity_reserved,0)
+           'availableQuantity', GREATEST(i.quantity_on_hand-i.quantity_reserved,0),
+           'quantityOnHand', i.quantity_on_hand, 'quantityReserved', i.quantity_reserved
          )) FROM product_variants v LEFT JOIN inventory i ON i.variant_id=v.id
            WHERE v.product_id=p.id AND v.is_active=TRUE), '[]'::json) AS variants
   FROM products p`;
@@ -84,8 +85,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         if (!Number.isInteger(input.stock) || input.stock < 0) return res.status(422).json({error:'Stock must be a non-negative whole number.'});
         const variant = await pool.query('SELECT id FROM product_variants WHERE product_id=$1 AND is_active=TRUE LIMIT 1',[input.id]);
         if (variant.rowCount) {
-          await pool.query('UPDATE inventory SET quantity_on_hand=$2,quantity_reserved=LEAST(quantity_reserved,$2),updated_at=now() WHERE variant_id=$1',[variant.rows[0].id,input.stock]);
-          await pool.query(`INSERT INTO inventory_movements(variant_id,movement_type,quantity_delta,note) VALUES($1,'adjustment',$2,'Administrator stock update')`,[variant.rows[0].id,input.stock]);
+          const current = await pool.query('SELECT quantity_on_hand,quantity_reserved FROM inventory WHERE variant_id=$1 FOR UPDATE',[variant.rows[0].id]);
+          if (current.rowCount && input.stock < Number(current.rows[0].quantity_reserved)) return res.status(409).json({error:'Stock cannot be lower than quantities reserved for pending checkouts.'});
+          const delta = input.stock - Number(current.rows[0]?.quantity_on_hand || 0);
+          await pool.query('UPDATE inventory SET quantity_on_hand=$2,updated_at=now() WHERE variant_id=$1',[variant.rows[0].id,input.stock]);
+          if (delta !== 0) await pool.query(`INSERT INTO inventory_movements(variant_id,movement_type,quantity_delta,note) VALUES($1,'adjustment',$2,'Administrator stock update')`,[variant.rows[0].id,delta]);
         }
       }
       if (input.imageUrl !== undefined) {
