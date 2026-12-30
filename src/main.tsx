@@ -1,1 +1,1 @@
-import React from 'react';import ReactDOM from 'react-dom/client';import App from './App';import './styles.css';ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+import React from 'react';import ReactDOM from 'react-dom/client';import App from './App';import AdminDashboard from './marketplace/AdminDashboard';import './styles.css';const Root=window.location.pathname.startsWith('/admin')?AdminDashboard:App;ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><Root/></React.StrictMode>);
