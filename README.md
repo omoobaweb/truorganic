@@ -82,6 +82,7 @@ Do not prefix server secrets with `VITE_`. Never put the Paystack secret key, da
 
 - The catalogue starts empty. TruORGANIC must add and approve its real product names, photos, prices, variants and stock in `/admin`.
 - The current first release uses one default variant per product and one configured delivery fee. Advanced variants, delivery zones, shipping integrations, discounts, customer accounts, refunds, notification workflows and admin audit-event recording are not yet implemented.
+- Pending Paystack payments are reconciled by a scheduled Vercel function. The current Vercel Hobby plan supports daily cron execution only, so abandoned stock reservations may remain until the next daily run; use an external scheduler or a plan supporting more frequent schedules if faster release is required.
 - Vendor registration, vendor dashboards, vendor-scoped management, commissions and payouts are deliberately disabled. The schema and order-line attribution are prepared for those later capabilities.
 - Do not accept live payments until PostgreSQL, the migration, admin credentials, Paystack webhook URL and end-to-end test transactions have all been configured and verified.
 - Contact form on the organisation website remains a front-end demonstration until its own submission endpoint is configured.
