@@ -32,7 +32,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       await withTransaction(async client => {
         const payment = await client.query(`SELECT p.id,p.order_id,p.amount_minor,p.currency,p.status
           FROM payments p WHERE p.provider_reference=$1 FOR UPDATE`,[data.reference]);
-        if (!payment.rowCount || payment.rows[0].status === 'success') return;
+        if (!payment.rowCount || payment.rows[0].status !== 'pending') return;
         const row = payment.rows[0];
         if (Number(data.amount) !== Number(row.amount_minor) || data.currency !== row.currency) throw new Error('Payment amount or currency does not match the order.');
         const lines = await client.query('SELECT variant_id,quantity FROM order_items WHERE order_id=$1 AND variant_id IS NOT NULL',[row.order_id]);
