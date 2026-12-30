@@ -12,7 +12,9 @@ interface ProductInput {
 const productSelect = `
   SELECT p.id, p.vendor_id AS "vendorId", p.category_id AS "categoryId", p.name, p.slug,
          p.short_description AS "shortDescription", p.description, p.status, p.featured,
+         c.name AS "categoryName",
          (SELECT pi.image_url FROM product_images pi WHERE pi.product_id=p.id ORDER BY pi.sort_order LIMIT 1) AS "imageUrl",
+         (SELECT pi.alt_text FROM product_images pi WHERE pi.product_id=p.id ORDER BY pi.sort_order LIMIT 1) AS "imageAlt",
          COALESCE((SELECT json_agg(json_build_object(
            'id', v.id, 'sku', v.sku, 'name', v.name, 'priceMinor', v.price_minor,
            'compareAtPriceMinor', v.compare_at_price_minor, 'currency', v.currency,
@@ -36,7 +38,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const slug = String(input.slug || '').trim().toLowerCase();
       const priceMinor = Number(input.priceMinor);
       const stock = Number(input.stock ?? 0);
-      if (!name || !slug || !Number.isSafeInteger(priceMinor) || priceMinor < 0 || !Number.isInteger(stock) || stock < 0) {
+      if (!name || !slug || !Number.isSafeInteger(priceMinor) || priceMinor < 0 || !Number.isInteger(stock) || stock < 0 || !['draft','active','archived'].includes(input.status || 'draft')) {
         return res.status(422).json({ error: 'Name, slug, valid price in kobo and non-negative stock are required.' });
       }
       const vendor = await pool.query('SELECT id FROM vendors WHERE is_platform_managed=TRUE AND status=\'approved\' LIMIT 1');
@@ -63,6 +65,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       requireAdmin(req);
       const input = body<ProductInput>(req);
       if (!input.id) return res.status(422).json({ error: 'Product ID is required.' });
+      if (input.status && !['draft','active','archived'].includes(input.status)) return res.status(422).json({ error:'Invalid product status.' });
       const result = await pool.query(`
         UPDATE products SET name=COALESCE($2,name), slug=COALESCE($3,slug),
           short_description=COALESCE($4,short_description), description=COALESCE($5,description),
@@ -71,6 +74,22 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         WHERE id=$1 RETURNING id`,
         [input.id,input.name ?? null,input.slug ?? null,input.shortDescription ?? null,input.description ?? null,input.status ?? null,input.featured ?? null]);
       if (!result.rowCount) return res.status(404).json({ error: 'Product not found.' });
+      if (input.priceMinor !== undefined || input.sku !== undefined) {
+        await pool.query(`UPDATE product_variants SET price_minor=COALESCE($2,price_minor),sku=COALESCE($3,sku),updated_at=now()
+          WHERE product_id=$1 AND is_active=TRUE`,[input.id,input.priceMinor ?? null,input.sku ?? null]);
+      }
+      if (input.stock !== undefined) {
+        if (!Number.isInteger(input.stock) || input.stock < 0) return res.status(422).json({error:'Stock must be a non-negative whole number.'});
+        const variant = await pool.query('SELECT id FROM product_variants WHERE product_id=$1 AND is_active=TRUE LIMIT 1',[input.id]);
+        if (variant.rowCount) {
+          await pool.query('UPDATE inventory SET quantity_on_hand=$2,quantity_reserved=LEAST(quantity_reserved,$2),updated_at=now() WHERE variant_id=$1',[variant.rows[0].id,input.stock]);
+          await pool.query(`INSERT INTO inventory_movements(variant_id,movement_type,quantity_delta,note) VALUES($1,'adjustment',$2,'Administrator stock update')`,[variant.rows[0].id,input.stock]);
+        }
+      }
+      if (input.imageUrl !== undefined) {
+        await pool.query('DELETE FROM product_images WHERE product_id=$1',[input.id]);
+        if (input.imageUrl) await pool.query('INSERT INTO product_images(product_id,image_url,alt_text) VALUES($1,$2,$3)',[input.id,input.imageUrl,input.imageAlt || input.name || 'Product image']);
+      }
       return res.status(200).json({ id: result.rows[0].id });
     }
     if (req.method === 'DELETE') {
