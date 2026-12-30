@@ -30,7 +30,7 @@ Launch as a TruORGANIC-managed store, built on a multi-vendor-ready domain model
 - payments: gateway reference, amount, currency, verification state and webhook metadata.
 - shipments: fulfilment and tracking information.
 - inventory_movements: auditable stock adjustments and reservations.
-- audit_logs: administrative actions.
+- audit_logs: schema reserved for administrative audit events; event emission still needs to be connected before production.
 
 ## Launch roles and permissions
 
