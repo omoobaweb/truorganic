@@ -22,6 +22,9 @@ export default async function handler(req:VercelRequest,res:VercelResponse) {
    await client.query("BEGIN"); const current=await client.query("SELECT id,status,payment_state FROM orders WHERE id=$1 FOR UPDATE",[id]);
    if(!current.rowCount){await client.query("ROLLBACK");return res.status(404).json({error:"Order not found."});}
    const order=current.rows[0];
+   if(order.status==="cancelled" || order.status==="expired" || order.status==="delivered") {
+    await client.query("ROLLBACK"); return res.status(409).json({error:"This order is already in a final state."});
+   }
    if(status==="cancelled") {
     if(order.payment_state==="paid"||order.payment_state==="partially_refunded"){await client.query("ROLLBACK");return res.status(409).json({error:"Paid orders require the refund workflow before cancellation."});}
     await client.query("UPDATE products p SET reserved_quantity=GREATEST(0,p.reserved_quantity-x.quantity),updated_at=now() FROM (SELECT product_id,SUM(quantity)::int AS quantity FROM order_items WHERE order_id=$1 AND product_id IS NOT NULL GROUP BY product_id) x WHERE p.id=x.product_id",[id]);
