@@ -71,6 +71,7 @@ Required server-only environment variables:
 - `ADMIN_EMAIL`
 - `ADMIN_PASSWORD_HASH`
 - `PAYSTACK_SECRET_KEY`
+- `CRON_SECRET`
 - `APP_URL`
 
 Optional: `DELIVERY_FEE_MINOR`.
