@@ -37,6 +37,7 @@ export interface MarketplaceProduct {
   id: string;
   vendorId: string;
   categoryId?: string;
+  categoryName?: string;
   name: string;
   slug: string;
   shortDescription: string;
