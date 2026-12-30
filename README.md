@@ -1,30 +1,33 @@
 # TruORGANIC Website
 
-Responsive React + TypeScript + Vite website for TruORGANIC Initiative for Social and Communities Development.
+Responsive React + TypeScript + Vite website for TruORGANIC Initiative for Social and Communities Development, with a provider-neutral PostgreSQL commerce API foundation.
 
 ## Run locally
 
-```bash
-npm install
-npm run dev
-```
+    npm install
+    npm run dev
 
-## Build
+## Build and type-check
 
-```bash
-npm run build
-npm run preview
-```
+    npm run build
+    npm run typecheck:api
+    npm run preview
+
+## Marketplace foundation
+
+The commerce architecture is multi-vendor-ready while launching with TruORGANIC-managed products. It includes a PostgreSQL schema for vendors, products, categories, customers, carts, orders, payments, vendor payout ledger and audit logs; vendor ownership on products and order items; a public product catalogue API; validated checkout with stock reservation; signed HTTP-only administrator sessions; and protected product/order management APIs. Money is stored as integer kobo.
+
+See docs/marketplace-architecture.md for database setup, environment variables, API endpoints and launch gates.
+
+Payment processing is not active. Checkout does not charge customers. Paystack integration, verified webhooks, refunds and delivery pricing are launch prerequisites. A database and server-side environment variables must be configured before the API can operate.
 
 ## Confirmed organisational content
 
-The public website includes the following organisation-confirmed programme and collaboration information:
-
-- **EcoCITIZENS:** environmental education reaching more than 2,000 students across seven schools.
-- **Agriculture and climate information:** seasonal rainfall and climate information workshop delivered in collaboration with HEDA Resource Centre and the Nigerian Meteorological Agency (NiMet).
-- **Agricultural monitoring:** monitoring of agricultural input distribution involving rice farmers in Patigi Local Government Area, Kwara State.
-- **BUDESHI:** TruORGANIC's citizen-led public investment monitoring and accountability work.
-- **Project TRUST:** community engagement activities.
+- EcoCITIZENS: environmental education reaching more than 2,000 students across seven schools.
+- Agriculture and climate information: seasonal rainfall and climate information workshop delivered with HEDA Resource Centre and the Nigerian Meteorological Agency (NiMet).
+- Agricultural monitoring: monitoring of agricultural input distribution involving rice farmers in Patigi LGA, Kwara State.
+- BUDESHI: TruORGANIC's citizen-led public investment monitoring and accountability work.
+- Project TRUST: community engagement activities.
 
 TRUEMPOWER is presented as the organisation's youth- and women-led enterprise support initiative.
 
@@ -33,8 +36,6 @@ TRUEMPOWER is presented as the organisation's youth- and women-led enterprise su
 - Email: truorganicinitiative@gmail.com
 - Office: 121 Muritala Muhammed Way, First Floor, Olanrewaju Building, beside Polaris Bank, Post Office, Ilorin, Kwara State, Nigeria.
 
-## Implementation notes
+## Existing website notes
 
-The contact form currently provides front-end validation and demonstration feedback only. Connect a secure form endpoint or CRM before production use. The CMS, programme application workflows, research uploads and authenticated user dashboards remain future implementation work.
-
-Use approved organisational photography with appropriate permissions. The scalable SVG logo treatment is used in the interface; the transparent PNG master can be found in `public/assets/`.
+The contact form currently provides front-end validation and demonstration feedback only. Connect a secure form endpoint or CRM before production use. Use approved organisational photography with appropriate permissions.
