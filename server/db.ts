@@ -8,7 +8,7 @@ if (!connectionString) {
 
 export const pool = new Pool({
   connectionString,
-  ssl: connectionString && !/localhost|127\.0\.0\.1/.test(connectionString) ? { rejectUnauthorized: false } : undefined,
+  ssl: connectionString && !/localhost|127\.0\.0\.1/.test(connectionString) ? { rejectUnauthorized: true } : undefined,
   max: 5,
   idleTimeoutMillis: 10_000,
   connectionTimeoutMillis: 8_000,
