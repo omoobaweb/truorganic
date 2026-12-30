@@ -28,7 +28,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
     requireDatabase();
     if (req.method === 'GET') {
-      const result = await pool.query(`${productSelect} WHERE p.status='active' ORDER BY p.featured DESC, p.created_at DESC`);
+      const isAdmin = req.query.admin === '1';
+      if (isAdmin) requireAdmin(req);
+      const result = await pool.query(`${productSelect} ${isAdmin ? '' : "WHERE p.status='active'"} ORDER BY p.featured DESC, p.created_at DESC`);
       return res.status(200).json({ products: result.rows });
     }
     if (req.method === 'POST') {
