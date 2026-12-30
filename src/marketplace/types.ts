@@ -31,6 +31,8 @@ export interface ProductVariant {
   compareAtPriceMinor?: number;
   currency: Currency;
   availableQuantity?: number;
+  quantityOnHand?: number;
+  quantityReserved?: number;
 }
 
 export interface MarketplaceProduct {
