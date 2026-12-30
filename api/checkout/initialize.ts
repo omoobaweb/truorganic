@@ -77,14 +77,28 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         VALUES($1,'paystack',$2,$3,'NGN','pending')`,[order.rows[0].id,reference,total]);
       return { orderId:order.rows[0].id, orderNumber:String(order.rows[0].order_number), total };
     });
-    const response = await fetch('https://api.paystack.co/transaction/initialize',{
-      method:'POST',
-      headers:{ Authorization:`Bearer ${secret}`,'Content-Type':'application/json' },
-      body:JSON.stringify({ email, amount:created.total, currency:'NGN', reference, callback_url:`${appUrl.replace(/\/$/,'')}/marketplace/checkout/complete`, metadata:{ order_id:created.orderId, order_number:created.orderNumber } })
-    });
-    const payload = await response.json() as { status?:boolean; message?:string; data?:{ authorization_url?:string; access_code?:string; reference?:string } };
-    if (!response.ok || !payload.status || !payload.data?.authorization_url) throw new Error(payload.message || 'Could not initialize payment.');
-    return res.status(200).json({ orderId:created.orderId, orderNumber:created.orderNumber, reference, authorizationUrl:payload.data.authorization_url, totalMinor:created.total, currency:'NGN' });
+    try {
+      const response = await fetch('https://api.paystack.co/transaction/initialize',{
+        method:'POST',
+        headers:{ Authorization:`Bearer ${secret}`,'Content-Type':'application/json' },
+        body:JSON.stringify({ email, amount:created.total, currency:'NGN', reference, callback_url:`${appUrl.replace(/\/$/,'')}/marketplace/checkout/complete`, metadata:{ order_id:created.orderId, order_number:created.orderNumber } })
+      });
+      const payload = await response.json() as { status?:boolean; message?:string; data?:{ authorization_url?:string; access_code?:string; reference?:string } };
+      if (!response.ok || !payload.status || !payload.data?.authorization_url) throw new Error(payload.message || 'Could not initialize payment.');
+      return res.status(200).json({ orderId:created.orderId, orderNumber:created.orderNumber, reference, authorizationUrl:payload.data.authorization_url, totalMinor:created.total, currency:'NGN' });
+    } catch (paymentError) {
+      await withTransaction(async client => {
+        const lines = await client.query('SELECT variant_id,quantity FROM order_items WHERE order_id=$1 AND variant_id IS NOT NULL',[created.orderId]);
+        for (const line of lines.rows) {
+          await client.query('UPDATE inventory SET quantity_reserved=GREATEST(quantity_reserved-$2,0),updated_at=now() WHERE variant_id=$1',[line.variant_id,line.quantity]);
+          await client.query(`INSERT INTO inventory_movements(variant_id,order_id,movement_type,quantity_delta,note)
+            VALUES($1,$2,'release',$3,'Payment initialization failed')`,[line.variant_id,created.orderId,-Number(line.quantity)]);
+        }
+        await client.query(`UPDATE payments SET status='failed',updated_at=now() WHERE provider_reference=$1`,[reference]);
+        await client.query(`UPDATE orders SET status='payment_failed',payment_status='failed',updated_at=now() WHERE id=$1`,[created.orderId]);
+      });
+      throw paymentError;
+    }
   } catch (error) {
     return fail(res,error);
   }
