@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { pool, requireDatabase } from '../_lib/db';
-import { requireAdmin } from '../_lib/auth';
-import { body, fail, methodNotAllowed } from '../_lib/http';
+import { pool, requireDatabase } from '../../server/db';
+import { requireAdmin } from '../../server/auth';
+import { body, fail, methodNotAllowed } from '../../server/http';
 
 interface UpdateInput { id?: string; status?: string; trackingReference?: string; carrier?: string; notes?: string }
 const allowed = new Set(['processing','ready_for_dispatch','shipped','delivered']);
