@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { pool, requireDatabase } from '../../server/db';
+import { pool, requireDatabase, withTransaction } from '../../server/db';
 import { requireAdmin } from '../../server/auth';
 import { body, fail, methodNotAllowed } from '../../server/http';
 
@@ -84,14 +84,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }
       if (input.stock !== undefined) {
         if (!Number.isInteger(input.stock) || input.stock < 0) return res.status(422).json({error:'Stock must be a non-negative whole number.'});
-        const variant = await pool.query('SELECT id FROM product_variants WHERE product_id=$1 AND is_active=TRUE LIMIT 1',[input.id]);
-        if (variant.rowCount) {
-          const current = await pool.query('SELECT quantity_on_hand,quantity_reserved FROM inventory WHERE variant_id=$1 FOR UPDATE',[variant.rows[0].id]);
-          if (current.rowCount && input.stock < Number(current.rows[0].quantity_reserved)) return res.status(409).json({error:'Stock cannot be lower than quantities reserved for pending checkouts.'});
-          const delta = input.stock - Number(current.rows[0]?.quantity_on_hand || 0);
-          await pool.query('UPDATE inventory SET quantity_on_hand=$2,updated_at=now() WHERE variant_id=$1',[variant.rows[0].id,input.stock]);
-          if (delta !== 0) await pool.query(`INSERT INTO inventory_movements(variant_id,movement_type,quantity_delta,note) VALUES($1,'adjustment',$2,'Administrator stock update')`,[variant.rows[0].id,delta]);
-        }
+        await withTransaction(async client => {
+          const variant = await client.query('SELECT id FROM product_variants WHERE product_id=$1 AND is_active=TRUE LIMIT 1',[input.id]);
+          if (!variant.rowCount) throw new Error('Product variant was not found.');
+          const current = await client.query('SELECT quantity_on_hand,quantity_reserved FROM inventory WHERE variant_id=$1 FOR UPDATE',[variant.rows[0].id]);
+          if (!current.rowCount) throw new Error('Product inventory was not found.');
+          if (input.stock! < Number(current.rows[0].quantity_reserved)) throw new Error('Stock cannot be lower than quantities reserved for pending checkouts.');
+          const delta = input.stock! - Number(current.rows[0].quantity_on_hand);
+          await client.query('UPDATE inventory SET quantity_on_hand=$2,updated_at=now() WHERE variant_id=$1',[variant.rows[0].id,input.stock]);
+          if (delta !== 0) await client.query(`INSERT INTO inventory_movements(variant_id,movement_type,quantity_delta,note) VALUES($1,'adjustment',$2,'Administrator stock update')`,[variant.rows[0].id,delta]);
+        });
       }
       if (input.imageUrl !== undefined) {
         await pool.query('DELETE FROM product_images WHERE product_id=$1',[input.id]);
