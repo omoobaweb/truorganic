@@ -7,7 +7,7 @@ const money = (minor: number) => new Intl.NumberFormat('en-NG',{style:'currency'
 
 export default function Marketplace() {
   const [products,setProducts] = useState<MarketplaceProduct[]>([]);
-  const [cart,setCart] = useState<CartLine[]>([]);
+  const [cart,setCart] = useState<CartLine[]>(()=>{try{const stored=localStorage.getItem(CART_KEY);return stored?JSON.parse(stored) as CartLine[]:[];}catch{return [];}});
   const [search,setSearch] = useState('');
   const [category,setCategory] = useState('All');
   const [cartOpen,setCartOpen] = useState(false);
@@ -18,7 +18,6 @@ export default function Marketplace() {
   const [details,setDetails] = useState({name:'',email:'',phone:'',address:'',city:'',state:'',note:''});
 
   useEffect(() => {
-    try { const stored = localStorage.getItem(CART_KEY); if (stored) setCart(JSON.parse(stored) as CartLine[]); } catch { localStorage.removeItem(CART_KEY); }
     fetch('/api/marketplace/products')
       .then(async response => { if (!response.ok) throw new Error('The product catalogue is temporarily unavailable.'); return response.json(); })
       .then(data => setProducts(Array.isArray(data.products) ? data.products : []))
