@@ -71,6 +71,7 @@ Required before production activation:
 - `PAYSTACK_PUBLIC_KEY`: public checkout key only if the selected client integration requires it.
 - `APP_URL`: canonical HTTPS origin for callbacks.
 - Delivery zone/rate configuration.
+- `CRON_SECRET`: secret used to authenticate the scheduled pending-payment reconciliation endpoint.
 
 Never expose database credentials, Paystack secret keys, JWT secrets or admin password hashes in Vite-prefixed client variables.
 
