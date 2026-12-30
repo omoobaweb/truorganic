@@ -16,6 +16,25 @@ npm run build
 npm run preview
 ```
 
-The contact form currently demonstrates front-end validation and success feedback only. Connect an approved submission endpoint before launch. Official email: truorganicinitiative@gmail.com. Telephone and social profile links are not yet confirmed. The displayed Ilorin office address should be checked against current organisational records before launch. CMS and application workflows are not yet implemented; publish impact figures only after confirming their evidence. Approve photography and confirm programme evidence before production.
+## Confirmed organisational content
 
-The SVG logo treatment is scalable and transparent. The original supplied logo has also been background-removed and trimmed as a transparent PNG in the working build; use the approved transparent master asset when replacing the SVG treatment.
+The public website includes the following organisation-confirmed programme and collaboration information:
+
+- **EcoCITIZENS:** environmental education reaching more than 2,000 students across seven schools.
+- **Agriculture and climate information:** seasonal rainfall and climate information workshop delivered in collaboration with HEDA Resource Centre and the Nigerian Meteorological Agency (NiMet).
+- **Agricultural monitoring:** monitoring of agricultural input distribution involving rice farmers in Patigi Local Government Area, Kwara State.
+- **BUDESHI:** TruORGANIC's citizen-led public investment monitoring and accountability work.
+- **Project TRUST:** community engagement activities.
+
+TRUEMPOWER is presented as the organisation's youth- and women-led enterprise support initiative.
+
+## Contact
+
+- Email: truorganicinitiative@gmail.com
+- Office: 121 Muritala Muhammed Way, First Floor, Olanrewaju Building, beside Polaris Bank, Post Office, Ilorin, Kwara State, Nigeria.
+
+## Implementation notes
+
+The contact form currently provides front-end validation and demonstration feedback only. Connect a secure form endpoint or CRM before production use. The CMS, programme application workflows, research uploads and authenticated user dashboards remain future implementation work.
+
+Use approved organisational photography with appropriate permissions. The scalable SVG logo treatment is used in the interface; the transparent PNG master can be found in `public/assets/`.
