@@ -9,7 +9,7 @@ export function methodNotAllowed(res: VercelResponse, methods: string[]) {
 export function fail(res: VercelResponse, error: unknown) {
   const message = error instanceof Error ? error.message : 'Unexpected server error.';
   const normalized = message.toLowerCase();
-  if (normalized.includes('not configured')) return res.status(503).json({ error: message });
+  if (normalized.includes('not configured') || normalized.includes('must be configured')) return res.status(503).json({ error: message });
   const isClientError = /required|invalid|unavailable|insufficient|not found|must be|no longer|at least|cannot be lower/.test(normalized);
   if (isClientError) return res.status(400).json({ error: message });
   console.error('Marketplace API failure:', error);
