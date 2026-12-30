@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { withTransaction, requireDatabase } from '../_lib/db';
-import { methodNotAllowed } from '../_lib/http';
+import { withTransaction, requireDatabase } from '../../server/db';
+import { methodNotAllowed } from '../../server/http';
 
 export const config = { api: { bodyParser: false } };
 
