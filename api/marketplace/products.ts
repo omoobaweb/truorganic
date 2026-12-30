@@ -41,7 +41,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const slug = String(input.slug || '').trim().toLowerCase();
       const priceMinor = Number(input.priceMinor);
       const stock = Number(input.stock ?? 0);
-      if (!name || !slug || !Number.isSafeInteger(priceMinor) || priceMinor < 0 || !Number.isInteger(stock) || stock < 0 || !['draft','active','archived'].includes(input.status || 'draft')) {
+      if (!name || !slug || !Number.isSafeInteger(priceMinor) || priceMinor < 100 || !Number.isInteger(stock) || stock < 0 || !['draft','active','archived'].includes(input.status || 'draft')) {
         return res.status(422).json({ error: 'Name, slug, valid price in kobo and non-negative stock are required.' });
       }
       const vendor = await pool.query('SELECT id FROM vendors WHERE is_platform_managed=TRUE AND status=\'approved\' LIMIT 1');
@@ -69,6 +69,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const input = body<ProductInput>(req);
       if (!input.id) return res.status(422).json({ error: 'Product ID is required.' });
       if (input.status && !['draft','active','archived'].includes(input.status)) return res.status(422).json({ error:'Invalid product status.' });
+      if (input.priceMinor !== undefined && (!Number.isSafeInteger(input.priceMinor) || input.priceMinor < 100)) return res.status(422).json({error:'Product price must be at least ₦1.00.'});
       const result = await pool.query(`
         UPDATE products SET name=COALESCE($2,name), slug=COALESCE($3,slug),
           short_description=COALESCE($4,short_description), description=COALESCE($5,description),
