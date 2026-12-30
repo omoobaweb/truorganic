@@ -10,9 +10,9 @@ const productInput = z.object({
  description:z.string().max(10000).default(""),
  sku:z.string().trim().max(80).nullable().optional(),
  categoryId:z.string().uuid().nullable().optional(),
- priceKobo:z.number().int().nonnegative(),
- compareAtPriceKobo:z.number().int().nonnegative().nullable().optional(),
- stockQuantity:z.number().int().nonnegative(),
+ priceKobo:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
+ compareAtPriceKobo:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).nullable().optional(),
+ stockQuantity:z.number().int().nonnegative().max(2147483647),
  status:z.enum(["draft","published","archived"]).default("draft"),
  isFeatured:z.boolean().default(false),
  imageUrl:z.string().url().max(2000).nullable().optional()
