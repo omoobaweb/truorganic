@@ -1,0 +1,29 @@
+import type { VercelRequest, VercelResponse } from "@vercel/node";
+import { getPool } from "../lib/server/db";
+import { getPositiveInt, getString, methodNotAllowed } from "../lib/server/http";
+export default async function handler(req: VercelRequest, res: VercelResponse) {
+ if (req.method !== "GET") return methodNotAllowed(res, ["GET"]);
+ try {
+  const search = getString(req.query.search).slice(0, 100);
+  const category = getString(req.query.category).slice(0, 80);
+  const limit = getPositiveInt(req.query.limit, 24, 60);
+  const offset = Math.max(0, Number(req.query.offset) || 0);
+  const values: unknown[] = [];
+  const clauses = ["p.status = 'published'", "p.deleted_at IS NULL", "v.status = 'approved'"];
+  if (search) { values.push("%" + search + "%"); clauses.push("(p.name ILIKE $" + values.length + " OR p.description ILIKE $" + values.length + " OR p.sku ILIKE $" + values.length + ")"); }
+  if (category) { values.push(category); clauses.push("c.slug = $" + values.length); }
+  values.push(limit); const limitParam = values.length; values.push(offset);
+  const sql = "SELECT p.id,p.slug,p.sku,p.name,p.description,p.price_kobo,p.compare_at_price_kobo,p.currency," +
+   "p.stock_quantity-p.reserved_quantity AS available_quantity,p.is_featured,c.name AS category_name,c.slug AS category_slug," +
+   "v.display_name AS vendor_name,COALESCE((SELECT json_agg(json_build_object('url',pi.image_url,'alt',pi.alt_text) ORDER BY pi.sort_order) " +
+   "FROM product_images pi WHERE pi.product_id=p.id),'[]'::json) AS images " +
+   "FROM products p JOIN vendors v ON v.id=p.vendor_id LEFT JOIN categories c ON c.id=p.category_id " +
+   "WHERE " + clauses.join(" AND ") + " ORDER BY p.is_featured DESC,p.created_at DESC LIMIT $" + limitParam + " OFFSET $" + (limitParam + 1);
+  const result = await getPool().query(sql, values);
+  res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=300");
+  return res.status(200).json({ products: result.rows, limit, offset });
+ } catch (error) {
+  console.error("Product catalogue query failed", error);
+  return res.status(500).json({ error: "Unable to load the product catalogue." });
+ }
+}
