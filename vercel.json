@@ -35,5 +35,11 @@
       "source": "/marketplace/:path*",
       "destination": "/index.html"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/reconcile-pending-payments",
+      "schedule": "*/10 * * * *"
+    }
   ]
 }
