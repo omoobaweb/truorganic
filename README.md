@@ -60,7 +60,7 @@ The commerce foundation is designed for multi-vendor growth while launching as a
 2. Apply `database/migrations/001_marketplace.sql` to the database.
 3. Set `JWT_SECRET` to a cryptographically random secret of at least 32 characters.
 4. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH`. The password hash must be generated with bcrypt (cost factor 12 or higher); never use a plaintext password or commit credentials.
-5. Set `PAYSTACK_SECRET_KEY` and `APP_URL` for Paystack test mode first.
+5. Set `PAYSTACK_SECRET_KEY` and `APP_URL` for Paystack test mode first. Configure the Paystack webhook URL as `https://your-domain/api/payments/paystack-webhook`.
 6. Optionally set `DELIVERY_FEE_MINOR` to the delivery fee in kobo. The initial implementation uses one configured delivery fee; delivery zones and per-area rates are a follow-up.
 7. Deploy to Vercel and test the full checkout flow with Paystack test credentials before using live credentials.
 
@@ -80,7 +80,7 @@ Do not prefix server secrets with `VITE_`. Never put the Paystack secret key, da
 ### Important launch limitations
 
 - The catalogue starts empty. TruORGANIC must add and approve its real product names, photos, prices, variants and stock in `/admin`.
-- The current first release uses one default variant per product and one configured delivery fee. Advanced variants, delivery zones, shipping integrations, discounts, customer accounts, refunds and notification workflows are not yet implemented.
+- The current first release uses one default variant per product and one configured delivery fee. Advanced variants, delivery zones, shipping integrations, discounts, customer accounts, refunds, notification workflows and admin audit-event recording are not yet implemented.
 - Vendor registration, vendor dashboards, vendor-scoped management, commissions and payouts are deliberately disabled. The schema and order-line attribution are prepared for those later capabilities.
 - Do not accept live payments until PostgreSQL, the migration, admin credentials, Paystack webhook URL and end-to-end test transactions have all been configured and verified.
 - Contact form on the organisation website remains a front-end demonstration until its own submission endpoint is configured.
