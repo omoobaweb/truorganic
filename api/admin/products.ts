@@ -54,7 +54,7 @@ export default async function handler(req:VercelRequest,res:VercelResponse) {
    let updatedRow;
    if(entries.length) {
     const values:unknown[]=[id];
-    const sets=entries.map(([key,value])=>{values.push(value);return columns[key]+" = $"+values.length;});
+    const sets=entries.map(([key,value])=>{values.push(value);return columns[key]!+" = $"+values.length;});
     sets.push("updated_at = now()");
     const result=await pool.query("UPDATE products SET "+sets.join(", ")+" WHERE id=$1 AND deleted_at IS NULL RETURNING id,name,slug,sku,price_kobo,stock_quantity,reserved_quantity,status",values);
     if(!result.rowCount)return res.status(404).json({error:"Product not found."});
