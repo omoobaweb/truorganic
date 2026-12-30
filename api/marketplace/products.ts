@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { pool, requireDatabase } from '../_lib/db';
-import { requireAdmin } from '../_lib/auth';
-import { body, fail, methodNotAllowed } from '../_lib/http';
+import { pool, requireDatabase } from '../../server/db';
+import { requireAdmin } from '../../server/auth';
+import { body, fail, methodNotAllowed } from '../../server/http';
 
 interface ProductInput {
   id?: string; name?: string; slug?: string; shortDescription?: string; description?: string;
