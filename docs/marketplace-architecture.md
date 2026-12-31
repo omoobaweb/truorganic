@@ -65,7 +65,7 @@ To populate the catalogue in a development or staging database, apply `database/
 - Paystack keys are placeholders. Payment initialization, signed webhook verification, reconciliation, refunds and settlement must be implemented and tested before live payments.
 - Configure a trusted scheduler to call the reservation cleanup endpoint with Authorization: Bearer CRON_SECRET. Until scheduled, expired reservations can remain held.
 - Delivery fees, service areas, dispatch providers, tax treatment, approved product photos and actual catalogue items need verified organisational inputs.
-- The main website contact form remains a demonstration and is not connected to the commerce API.
+- The main website contact form uses a separate server-side Resend integration; configure `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` as described in `docs/contact-form-setup.md`.
 - Never expose DATABASE_URL, admin secrets or payment secret keys in VITE_ variables or client-side code.
 
 ## Next stages
