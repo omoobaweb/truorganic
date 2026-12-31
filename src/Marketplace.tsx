@@ -86,11 +86,10 @@ export function Marketplace() {
   }
 
   return <section className="marketplace-section" id="marketplace">
-    <div className="marketplace-heading">
-      <div><small>TRUORGANIC MARKETPLACE</small><h2>Good products.<br/><em>Stronger livelihoods.</em></h2><p>Discover products curated by TruORGANIC. The marketplace is opening with a centrally managed catalogue, with room for approved farmers and cooperatives to join in future.</p></div>
-      <div className="marketplace-assurance"><ShieldCheck/><b>Curated by TruORGANIC</b><span>Launch catalogue · Nigeria</span></div>
-    </div>
-    <p className="market-muted">Demo listings are clearly marked for catalogue preview only. Their prices and stock are illustrative and they cannot be purchased.</p>
+    <div className="marketplace-layout">
+      <div className="marketplace-main">
+        <div className="marketplace-catalogue-heading"><div><small>SHOP THE COLLECTION</small><h2>Explore the <em>catalogue.</em></h2></div><span>Thoughtfully curated by TruORGANIC</span></div>
+        <p className="market-muted market-catalogue-note">Demo listings are clearly marked for catalogue preview only. Their prices and stock are illustrative and they cannot be purchased.</p>
     <div className="market-toolbar">
       <label className="market-search"><Search/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search products and categories"/></label>
       <div className="market-categories">{categories.map(value=><button key={value} className={category===value?"active":""} onClick={()=>setCategory(value)}>{value==="all"?"All products":value}</button>)}</div>
@@ -136,6 +135,18 @@ export function Marketplace() {
         </div>
       </article>)}
     </div>}
+      </div>
+      <aside className="marketplace-sidebar">
+        <div className="marketplace-sidebar-top"><span className="market-sidebar-icon"><ShoppingBag size={22}/></span><small>TRUORGANIC MARKETPLACE</small></div>
+        <h1>Good products.<br/><em>Stronger livelihoods.</em></h1>
+        <p>Discover agricultural and community products curated by TruORGANIC. Every purchase can help strengthen local enterprise and sustainable livelihoods.</p>
+        <div className="marketplace-sidebar-rule"></div>
+        <div className="marketplace-assurance"><ShieldCheck/><div><b>Curated by TruORGANIC</b><span>A centrally managed launch catalogue.</span></div></div>
+        <div className="marketplace-sidebar-points"><span><CheckCircle2 size={16}/> A growing local collection</span><span><CheckCircle2 size={16}/> Supporting sustainable livelihoods</span><span><CheckCircle2 size={16}/> Multi-vendor ready for the future</span></div>
+        <a className="marketplace-sidebar-link" href="/contact">Enquire about products <ArrowRight size={15}/></a>
+        <small className="marketplace-sidebar-foot">TruORGANIC Initiative · Nigeria</small>
+      </aside>
+    </div>
   </section>;
 }
 
