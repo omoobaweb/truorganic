@@ -74,6 +74,7 @@ WHERE NOT EXISTS (SELECT 1 FROM product_images pi WHERE pi.product_id=p.id AND p
 INSERT INTO product_images (product_id,image_url,alt_text,sort_order)
 SELECT p.id,x.image_url,x.alt_text,0
 FROM (VALUES
+ ('truorganic-fertilizer','/assets/truorganic-fertilizer.svg','TruORGANIC Fertilizer bottle catalogue illustration'),
  ('truorganic-fungicide','/assets/truorganic-fungicide.svg','TruORGANIC Fungicide bottle catalogue illustration'),
  ('truorganic-green-vegetable-solution','/assets/truorganic-green-vegetable-solution.svg','TruORGANIC Green Vegetable Solution bottle catalogue illustration')
 ) AS x(slug,image_url,alt_text)
