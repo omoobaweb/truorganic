@@ -1,0 +1,40 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# React/Vite client-side routes: serve the app shell on direct visits and refreshes.
+# Keep these explicit so /api/* requests are not rewritten to index.html.
+[[redirects]]
+  from = "/about"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/focus"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/programmes"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/marketplace"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/knowledge"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/index.html"
+  status = 200
