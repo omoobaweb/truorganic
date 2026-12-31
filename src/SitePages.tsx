@@ -1,5 +1,5 @@
 import { ArrowRight, Leaf, Menu, X, Users, Sprout, HeartPulse, Wheat, Landmark, Laptop, BookOpen, MapPin, Mail, Handshake, CloudSun, ClipboardCheck, Globe2 } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Marketplace } from "./Marketplace";
 
 const links = [
@@ -33,7 +33,7 @@ const focus = [
   [Laptop,"Digital Inclusion and Innovation","Expanding digital skills and access to appropriate technologies."],
   [BookOpen,"Research, Advocacy and Partnerships","Generating knowledge and building partnerships for lasting change."]
 ] as const;
-function PageFrame({eyebrow,title,lead,children}:{eyebrow:string;title:string;lead:string;children:React.ReactNode}) {
+function PageFrame({eyebrow,title,lead,children}:{eyebrow:string;title:string;lead:string;children:ReactNode}) {
   return <><SiteHeader/><main className="inner-page"><section className="inner-hero"><small>{eyebrow}</small><h1>{title}</h1><p>{lead}</p></section>{children}</main><SiteFooter/></>;
 }
 function AboutPage(){return <PageFrame eyebrow="ABOUT TRUORGANIC" title={<>Empowering people.<br/><em>Transforming communities.</em></>} lead="TruORGANIC Initiative for Social and Communities Development is a social impact organisation advancing sustainable agriculture, climate resilience and inclusive community development across Nigeria.">
