@@ -16,6 +16,20 @@ type Order = {
 const money = (kobo: string | number) => new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:2}).format(Number(kobo)/100);
 const slugify = (value:string) => value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
+// Vercel may return an HTML error page when a function fails before its handler runs.
+// Read the body once and only parse it as JSON when it actually contains JSON.
+async function readApiResponse(response:Response):Promise<any> {
+  const body=await response.text();
+  if(!body) return {};
+  try { return JSON.parse(body); }
+  catch {
+    const message=response.status>=500
+      ? `The marketplace service is temporarily unavailable (HTTP ${response.status}). Please try again shortly. If this continues, the site administrator should check the Vercel function logs and database configuration.`
+      : `The server returned an unexpected response (HTTP ${response.status}). Please try again.`;
+    throw new Error(message);
+  }
+}
+
 export function Marketplace() {
   const [products,setProducts]=useState<Product[]>([]);
   const [loading,setLoading]=useState(true);
@@ -34,7 +48,7 @@ export function Marketplace() {
     setLoading(true);setLoadError("");
     try {
       const response=await fetch("/api/products?limit=60");
-      const data=await response.json();
+      const data=await readApiResponse(response);
       if(!response.ok)throw new Error(data.error||"Could not load products.");
       setProducts(data.products||[]);
     } catch(error) {setLoadError(error instanceof Error?error.message:"Marketplace is not connected yet.");}
@@ -63,7 +77,7 @@ export function Marketplace() {
         address:{line1:customer.line1,line2:customer.line2,city:customer.city,state:customer.state,postalCode:customer.postalCode,country:"Nigeria"},
         deliveryNotes:customer.deliveryNotes,items:cart
       })});
-      const data=await response.json();
+      const data=await readApiResponse(response);
       if(!response.ok)throw new Error(data.error||"Unable to reserve this order.");
       setOrderMessage("Order "+data.order.order_number+" has been reserved. Payment is not enabled yet, so this order is unpaid. Please contact TruORGANIC before expecting fulfilment.");
       setCart([]);setCheckoutOpen(false);setCartOpen(false);
@@ -142,7 +156,7 @@ export function AdminPortal() {
   const [notice,setNotice]=useState("");
 
   async function checkSession() {
-    try {const r=await fetch("/api/admin/session");const d=await r.json();setAuthenticated(Boolean(d.authenticated));}
+    try {const r=await fetch("/api/admin/session");const d=await readApiResponse(r);setAuthenticated(Boolean(d.authenticated));}
     catch {setAuthenticated(false);} finally {setChecking(false);}
   }
   useEffect(()=>{void checkSession();},[]);
@@ -150,7 +164,7 @@ export function AdminPortal() {
     setBusy(true);setError("");
     try {
       const [p,o]=await Promise.all([fetch("/api/admin/products"),fetch("/api/admin/orders")]);
-      const pd=await p.json(),od=await o.json();
+      const pd=await readApiResponse(p),od=await readApiResponse(o);
       if(!p.ok)throw new Error(pd.error||"Could not load products.");
       if(!o.ok)throw new Error(od.error||"Could not load orders.");
       setProducts(pd.products||[]);setOrders(od.orders||[]);
@@ -162,7 +176,7 @@ export function AdminPortal() {
     event.preventDefault();setBusy(true);setError("");
     try {
       const r=await fetch("/api/admin/session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password})});
-      const d=await r.json();if(!r.ok)throw new Error(d.error||"Sign-in failed.");
+      const d=await readApiResponse(r);if(!r.ok)throw new Error(d.error||"Sign-in failed.");
       setAuthenticated(true);setPassword("");
     } catch(e){setError(e instanceof Error?e.message:"Sign-in failed.");}
     finally{setBusy(false);}
@@ -180,7 +194,7 @@ export function AdminPortal() {
     const body={name:form.name,slug:slugify(form.slug||form.name),sku:form.sku||null,description:form.description,priceKobo:Math.round(Number(form.price)*100),stockQuantity:Number(form.stock),status:form.status,isFeatured:false,imageUrl:form.imageUrl||null};
     try {
       const r=await fetch("/api/admin/products",{method:editing?"PATCH":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(editing?{...body,id:editing}:body)});
-      const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not save product.");
+      const d=await readApiResponse(r);if(!r.ok)throw new Error(d.error||"Could not save product.");
       setNotice(editing?"Product updated.":"Product created.");resetForm();await loadAdminData();
     } catch(e){setError(e instanceof Error?e.message:"Could not save product.");}
     finally{setBusy(false);}
@@ -188,12 +202,12 @@ export function AdminPortal() {
   async function archiveProduct(id:string) {
     if(!window.confirm("Archive this product? It will no longer appear in the public catalogue."))return;
     setBusy(true);setError("");
-    try {const r=await fetch("/api/admin/products?id="+encodeURIComponent(id),{method:"DELETE"});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not archive product.");await loadAdminData();}
+    try {const r=await fetch("/api/admin/products?id="+encodeURIComponent(id),{method:"DELETE"});const d=await readApiResponse(r);if(!r.ok)throw new Error(d.error||"Could not archive product.");await loadAdminData();}
     catch(e){setError(e instanceof Error?e.message:"Could not archive product.");}finally{setBusy(false);}
   }
   async function updateOrder(order:Order,status:string) {
     setBusy(true);setError("");
-    try {const r=await fetch("/api/admin/orders",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:order.id,status})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not update order.");await loadAdminData();}
+    try {const r=await fetch("/api/admin/orders",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:order.id,status})});const d=await readApiResponse(r);if(!r.ok)throw new Error(d.error||"Could not update order.");await loadAdminData();}
     catch(e){setError(e instanceof Error?e.message:"Could not update order.");}finally{setBusy(false);}
   }
 
