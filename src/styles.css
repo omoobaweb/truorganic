@@ -245,3 +245,48 @@
 .whatsapp-button:hover{background:#dff0df;transform:translateY(-1px)}
 .contact form button:disabled{opacity:.65;cursor:wait}
 .form-error{padding:12px 14px;border-radius:10px;background:#fff0ed;color:#9a392b;font-size:11px;line-height:1.6}
+
+
+/* Dedicated multi-page section layouts */
+.site-page-header{position:sticky;top:0}
+.inner-page{min-height:60vh;background:#f8f9f5}
+.inner-hero{padding:82px 8vw 72px;background:#edf3e9}
+.inner-hero>small,.inner-content>small,.inner-content small{font-size:9px;letter-spacing:.15em;font-weight:700;color:var(--leaf)}
+.inner-hero h1{font:600 clamp(42px,6vw,76px)/1.04 Manrope,sans-serif;letter-spacing:-.065em;color:var(--forest);margin:22px 0;max-width:900px}
+.inner-hero h1 em,.inner-content h2 em{font-family:Georgia,serif;font-weight:400;color:var(--leaf)}
+.inner-hero p{font-size:14px;line-height:1.9;color:#66766b;max-width:760px}
+.inner-content{padding:65px 8vw;max-width:1500px;margin:auto}
+.inner-content h2{font:600 clamp(32px,4vw,48px)/1.1 Manrope,sans-serif;letter-spacing:-.055em;color:var(--forest);margin:17px 0}
+.inner-content p{font-size:12px;line-height:1.9;color:#6f7d73}
+.two-col{display:grid;grid-template-columns:.9fr 1.1fr;gap:8vw}
+.info-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.info-cards article{padding:25px;border:1px solid #e1e9df;border-radius:17px;background:white}
+.info-cards article h3{font:700 18px/1.35 Manrope;color:var(--forest);margin:12px 0}
+.info-cards article>b{font-size:11px;color:var(--leaf)}
+.info-cards article>svg{color:var(--leaf);width:25px;height:25px}
+.inner-pill-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.inner-pill-list span{padding:11px 17px;border:1px solid #d8e5d5;background:#edf4e9;border-radius:99px;color:var(--forest);font-size:11px;font-weight:700}
+.inner-focus-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.inner-focus-grid article{min-height:205px;padding:23px;border:1px solid #e0e9de;border-radius:17px;background:white;display:flex;flex-direction:column;align-items:flex-start}
+.inner-focus-grid article>svg{width:25px;height:25px;color:var(--leaf);margin-top:20px}
+.inner-focus-grid h3{font:700 16px/1.35 Manrope;color:var(--forest);margin:13px 0 3px}
+.inner-focus-grid p{font-size:10px;line-height:1.7}
+.focus-number{font-size:9px;color:#9aa89c;letter-spacing:.1em}
+.programme-page-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.partner-page{padding-top:20px}
+.partner-page>.info-cards{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:25px}
+.partner-page>.info-cards article{padding:20px}
+.contact-page-grid{display:grid;grid-template-columns:1fr .9fr;gap:8vw;align-items:start}
+.contact-page-grid h2{margin-top:0}
+.contact-page-grid>div>p{display:flex;align-items:flex-start;gap:12px}
+.contact-page-grid>div>p svg{width:18px;height:18px;flex:none;color:var(--leaf)}
+.contact-page-cta{padding:30px;border:1px solid #e0e9de;border-radius:18px;background:white}
+.contact-page-cta h3{font:700 23px Manrope;color:var(--forest);margin-top:0}
+.contact-page-cta .button,.contact-page-cta .whatsapp-button{width:100%;margin-top:12px}
+.marketplace-teaser{padding:70px 8vw;background:#edf3e9;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.marketplace-teaser h2{font:600 clamp(34px,4vw,52px)/1.08 Manrope;color:var(--forest);letter-spacing:-.06em;margin:15px 0}
+.marketplace-teaser h2 em{font-family:Georgia,serif;font-weight:400;color:var(--leaf)}
+.marketplace-teaser p{font-size:12px;line-height:1.8;color:#718076;max-width:520px}
+.marketplace-teaser .button{white-space:nowrap;gap:10px}
+@media(max-width:900px){.inner-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.partner-page>.info-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.info-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.inner-hero{padding:58px 24px 48px}.inner-content{padding:48px 24px}.two-col,.contact-page-grid{grid-template-columns:1fr;gap:25px}.info-cards,.programme-page-cards,.partner-page>.info-cards{grid-template-columns:1fr}.inner-focus-grid{grid-template-columns:1fr 1fr;gap:9px}.inner-focus-grid article{padding:16px;min-height:200px}.inner-focus-grid h3{font-size:14px}.marketplace-teaser{padding:52px 24px;align-items:flex-start;flex-direction:column}.marketplace-teaser .button{width:100%}}
