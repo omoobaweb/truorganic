@@ -290,3 +290,5 @@
 .marketplace-teaser .button{white-space:nowrap;gap:10px}
 @media(max-width:900px){.inner-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.partner-page>.info-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.info-cards{grid-template-columns:1fr 1fr}}
 @media(max-width:680px){.inner-hero{padding:58px 24px 48px}.inner-content{padding:48px 24px}.two-col,.contact-page-grid{grid-template-columns:1fr;gap:25px}.info-cards,.programme-page-cards,.partner-page>.info-cards{grid-template-columns:1fr}.inner-focus-grid{grid-template-columns:1fr 1fr;gap:9px}.inner-focus-grid article{padding:16px;min-height:200px}.inner-focus-grid h3{font-size:14px}.marketplace-teaser{padding:52px 24px;align-items:flex-start;flex-direction:column}.marketplace-teaser .button{width:100%}}
+
+.market-retry{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid #dce5dd;border-radius:99px;background:#edf4e9;color:var(--forest);font-size:10px;font-weight:700;cursor:pointer}.market-retry:hover{background:#e0edda}
