@@ -40,4 +40,4 @@ TRUEMPOWER is presented as the organisation's youth- and women-led enterprise su
 
 ## Existing website notes
 
-The contact form currently provides front-end validation and demonstration feedback only. Connect a secure form endpoint or CRM before production use. Use approved organisational photography with appropriate permissions.
+The contact form sends enquiries to truorganicinitiative@gmail.com through the server-side Resend integration once RESEND_API_KEY and CONTACT_FROM_EMAIL are configured in Vercel. A WhatsApp alternative opens a prefilled chat to +2347036305205 for the visitor to review and send. See docs/contact-form-setup.md for activation steps. Use approved organisational photography with appropriate permissions.
