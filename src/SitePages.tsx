@@ -13,7 +13,7 @@ function SiteHeader() {
   return <><div className="topline">COMMUNITY-LED DEVELOPMENT. SHARED PROGRESS. <a href="/about">Discover our approach ↗</a></div>
     <header className="site-page-header"><a className="logo" href="/" aria-label="TruORGANIC home"><img src="/assets/truorganic-logo.svg" alt="TruORGANIC — Innovation, Productivity, Excellence"/></a>
       <button className="mobile" onClick={() => setOpen(!open)} aria-label="Toggle menu">{open ? <X/> : <Menu/>}</button>
-      <nav className={open ? "show" : ""}>{links.map(([label,href]) => <a key={href} href={href} className={window.location.pathname.replace(/\\/$/, '') === href ? 'active' : ''} aria-current={window.location.pathname.replace(/\\/$/, '') === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>)}<a className="navbtn" href="/contact">Partner with us ↗</a></nav>
+      <nav className={open ? "show" : ""}>{links.map(([label,href]) => <a key={href} href={href} className={window.location.pathname.replace(/\/$/, '') === href ? 'active' : ''} aria-current={window.location.pathname.replace(/\/$/, '') === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>)}<a className="navbtn" href="/contact">Partner with us ↗</a></nav>
     </header></>;
 }
 function SiteFooter() {
