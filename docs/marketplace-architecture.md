@@ -25,6 +25,12 @@ The marketplace is multi-vendor-ready but launches with TruORGANIC as the only m
 Use the printed value for ADMIN_PASSWORD_HASH. Set a separate random SESSION_SECRET of at least 32 characters and a strong CRON_SECRET. Never commit real credentials.
 5. Run npm install, npm run build and npm run typecheck:api.
 
+## Demo catalogue data
+
+For local development or staging, apply `database/seed-demo.sql` after `database/schema.sql`. It creates two confirmed TruORGANIC products (Fertilizer and Fungicide) as drafts at the supplied ₦1,500 prices, plus Green Vegetable Solution as a draft pending its final price and stock confirmation. It also adds ten clearly flagged demonstration listings with illustrative prices, stock and generic agricultural imagery.
+
+Demo products are marked in `products.metadata.is_demo`, displayed with a preview-only label, and cannot be added to the cart. Do not run the demo seed against a production database. The seed file does not establish real inventory or product efficacy claims. Confirm actual stock, approved product images, label details and all product claims before publishing real listings.
+
 ## Data model
 
 The schema includes users, vendors, categories, products, product images, customers, carts, cart items, orders, order items, payments, vendor payouts and audit logs. Order items retain vendor ownership and price snapshots, so a future order can be split into vendor fulfilment groups without changing the customer order.
