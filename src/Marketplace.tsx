@@ -119,7 +119,8 @@ export function Marketplace() {
       <button className="market-cart-button" onClick={()=>{setCartOpen(!cartOpen);setCheckoutOpen(false)}}><ShoppingCart size={17}/> Cart <span>{cartCount}</span></button>
     </div>
     {orderMessage&&<div className="market-notice"><CheckCircle2/>{orderMessage}</div>}
-    {orderError&&<div className="market-error">{orderError}</div>}\n    {loadError&&<div className="market-fallback-note" role="status">The live catalogue is not connected yet. Showing all available preview listings below; connect the marketplace database to load and manage live inventory.</div>}
+    {orderError&&<div className="market-error">{orderError}</div>}
+    {loadError&&<div className="market-fallback-note" role="status">The live catalogue is not connected yet. Showing all available preview listings below; connect the marketplace database to load and manage live inventory.</div>}
     {cartOpen&&<div className="market-cart">
       <div className="market-cart-head"><div><small>YOUR SELECTION</small><h3>Shopping cart</h3></div><button aria-label="Close cart" onClick={()=>setCartOpen(false)}><X/></button></div>
       {cartProducts.length===0?<p className="market-muted">Your cart is empty. Add a product to get started.</p>:<>
