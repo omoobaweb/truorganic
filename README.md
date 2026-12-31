@@ -19,6 +19,8 @@ The commerce architecture is multi-vendor-ready while launching with TruORGANIC-
 
 See docs/marketplace-architecture.md for database setup, environment variables, API endpoints and launch gates.
 
+For a non-production catalogue preview, apply `database/seed-demo.sql` after the schema. It adds the two confirmed TruORGANIC products as drafts (₦1,500 each, stock awaiting confirmation), Green Vegetable Solution as a draft pending price/stock confirmation, and ten clearly marked demo listings. Demo listings cannot be purchased. Never run this seed against production.
+
 Payment processing is not active. Checkout does not charge customers. Paystack integration, verified webhooks, refunds and delivery pricing are launch prerequisites. A database and server-side environment variables must be configured before the API can operate.
 
 ## Confirmed organisational content
