@@ -26,7 +26,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=300");
   return res.status(200).json({ products: result.rows, limit, offset });
  } catch (error) {
-  console.error("Product catalogue query failed", error);
-  return res.status(503).json({ error: "The product catalogue is temporarily unavailable. Please try again shortly." });
+  const diagnostic = error instanceof Error
+   ? { name: error.name, message: error.message }
+   : { message: String(error) };
+  console.error("Product catalogue query failed", diagnostic);
+  res.setHeader("Cache-Control", "no-store");
+  return res.status(503).json({
+   code: "CATALOGUE_UNAVAILABLE",
+   error: "The catalogue database could not be reached or its marketplace tables are not ready. The site administrator should verify DATABASE_URL, database network access, and that database/schema.sql has been applied."
+  });
  }
 }
