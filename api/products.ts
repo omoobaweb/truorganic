@@ -4,6 +4,9 @@ import { getPositiveInt, getString, methodNotAllowed } from "../lib/server/http"
 export default async function handler(req: VercelRequest, res: VercelResponse) {
  if (req.method !== "GET") return methodNotAllowed(res, ["GET"]);
  try {
+  if (!process.env.DATABASE_URL) {
+   return res.status(503).json({ error: "The marketplace database is not configured yet. The site administrator must add DATABASE_URL and apply database/schema.sql before products can be displayed." });
+  }
   const search = getString(req.query.search).slice(0, 100);
   const category = getString(req.query.category).slice(0, 80);
   const limit = getPositiveInt(req.query.limit, 24, 60);
@@ -24,6 +27,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   return res.status(200).json({ products: result.rows, limit, offset });
  } catch (error) {
   console.error("Product catalogue query failed", error);
-  return res.status(500).json({ error: "Unable to load the product catalogue." });
+  return res.status(503).json({ error: "The product catalogue is temporarily unavailable. Please try again shortly." });
  }
 }

@@ -1,5 +1,9 @@
 # TruORGANIC Marketplace Architecture
 
+## Website pages
+
+The website provides dedicated routes for `/about`, `/focus`, `/programmes`, `/marketplace`, `/knowledge` and `/contact`. Vercel rewrites these page routes to the Vite application entry point while leaving `/api/*` requests routed to their serverless functions. The marketplace is a standalone page rather than a section embedded in the home page.
+
 ## Launch model
 
 The marketplace is multi-vendor-ready but launches with TruORGANIC as the only merchant. The database seeds an approved vendor with slug 'truorganic'. Every product belongs to a vendor; the launch administrator creates TruORGANIC-owned products. Future vendor profiles, approval states, commission basis points, vendor-specific order items and payout ledger records are represented now. Vendor self-registration, dashboards, commission settlement and payouts remain disabled until a later release.
@@ -49,13 +53,19 @@ The schema includes users, vendors, categories, products, product images, custom
 | GET/PATCH /api/admin/orders | Admin cookie | View orders and update fulfilment state |
 | GET/POST /api/cron/release-reservations | Bearer CRON_SECRET | Release stock reserved by expired unpaid orders |
 
+## Catalogue API troubleshooting
+
+The public catalogue endpoint returns JSON for both successful and expected configuration failures. If `DATABASE_URL` is missing, it responds with HTTP 503 and an actionable configuration message. If the database is unavailable or the schema has not been applied, the storefront displays a safe service-unavailable message instead of attempting to parse a Vercel HTML error page as JSON. Check Vercel Function Logs and confirm the database connection, SSL settings and schema when the service remains unavailable.
+
+To populate the catalogue in a development or staging database, apply `database/schema.sql` first and then `database/seed-demo.sql`. The seed creates ten clearly marked preview-only listings; it does not make the three TruORGANIC draft products purchasable. Do not run demo data in production.
+
 ## Launch gates and limitations
 
 - Checkout currently creates an unpaid order and reserves stock for 30 minutes. It does not charge customers.
 - Paystack keys are placeholders. Payment initialization, signed webhook verification, reconciliation, refunds and settlement must be implemented and tested before live payments.
 - Configure a trusted scheduler to call the reservation cleanup endpoint with Authorization: Bearer CRON_SECRET. Until scheduled, expired reservations can remain held.
 - Delivery fees, service areas, dispatch providers, tax treatment, approved product photos and actual catalogue items need verified organisational inputs.
-- The main website contact form remains a demonstration and is not connected to the commerce API.
+- The main website contact form uses a separate server-side Resend integration; configure `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` as described in `docs/contact-form-setup.md`.
 - Never expose DATABASE_URL, admin secrets or payment secret keys in VITE_ variables or client-side code.
 
 ## Next stages
