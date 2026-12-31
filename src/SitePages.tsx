@@ -1,4 +1,4 @@
-import { ArrowRight, Leaf, Menu, X, ShoppingBag, Users, HeartPulse, Wheat, Landmark, Laptop, BookOpen, MapPin, Mail, Handshake, CloudSun, ClipboardCheck, Globe2 } from "lucide-react";
+import { ArrowRight, Leaf, Menu, X, Users, Sprout, HeartPulse, Wheat, Landmark, Laptop, BookOpen, MapPin, Mail, Handshake, CloudSun, ClipboardCheck, Globe2 } from "lucide-react";
 import { useState } from "react";
 import { Marketplace } from "./Marketplace";
 
