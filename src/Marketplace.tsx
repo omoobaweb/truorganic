@@ -5,7 +5,7 @@ type Product = {
   id: string; name: string; slug: string; sku?: string | null; description: string;
   price_kobo: string | number; compare_at_price_kobo?: string | number | null;
   available_quantity: number; category_name?: string | null; category_slug?: string | null;
-  vendor_name?: string; is_demo?: boolean; images?: Array<{url:string;alt:string}>;
+  vendor_name?: string; is_demo?: boolean; is_featured?: boolean; images?: Array<{url:string;alt:string}>;
 };
 type CartLine = { productId: string; quantity: number };
 type Order = {
