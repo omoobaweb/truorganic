@@ -5,7 +5,7 @@ type Product = {
   id: string; name: string; slug: string; sku?: string | null; description: string;
   price_kobo: string | number; compare_at_price_kobo?: string | number | null;
   available_quantity: number; category_name?: string | null; category_slug?: string | null;
-  vendor_name?: string; images?: Array<{url:string;alt:string}>;
+  vendor_name?: string; is_demo?: boolean; images?: Array<{url:string;alt:string}>;
 };
 type CartLine = { productId: string; quantity: number };
 type Order = {
@@ -76,6 +76,7 @@ export function Marketplace() {
       <div><small>TRUORGANIC MARKETPLACE</small><h2>Good products.<br/><em>Stronger livelihoods.</em></h2><p>Discover products curated by TruORGANIC. The marketplace is opening with a centrally managed catalogue, with room for approved farmers and cooperatives to join in future.</p></div>
       <div className="marketplace-assurance"><ShieldCheck/><b>Curated by TruORGANIC</b><span>Launch catalogue · Nigeria</span></div>
     </div>
+    <p className="market-muted">Demo listings are clearly marked for catalogue preview only. Their prices and stock are illustrative and they cannot be purchased.</p>
     <div className="market-toolbar">
       <label className="market-search"><Search/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search products and categories"/></label>
       <div className="market-categories">{categories.map(value=><button key={value} className={category===value?"active":""} onClick={()=>setCategory(value)}>{value==="all"?"All products":value}</button>)}</div>
@@ -115,9 +116,9 @@ export function Marketplace() {
     {loading?<div className="market-empty"><Package/><b>Loading the marketplace</b><span>Fetching the latest available products.</span></div>:loadError?<div className="market-empty"><Package/><b>Marketplace is being connected</b><span>{loadError} The catalogue will appear when the PostgreSQL database and environment settings are configured.</span></div>:visible.length===0?<div className="market-empty"><ShoppingBag/><b>No products published yet</b><span>TruORGANIC administrators can add the first products through the marketplace admin portal.</span><a href="/admin">Open administrator portal ↗</a></div>:<div className="market-product-grid">
       {visible.map(product=><article className="market-product" key={product.id}>
         <div className="market-product-image">{product.images?.[0]?.url?<img src={product.images[0].url} alt={product.images[0].alt||product.name} loading="lazy"/>:<div className="market-product-placeholder"><LeafMark/><span>TruORGANIC</span></div>}
-          {product.is_featured&&<span className="market-featured">Featured</span>}</div>
+          {product.is_demo?<span className="market-featured market-demo">Demo · preview only</span>:product.is_featured&&<span className="market-featured">Featured</span>}</div>
         <div className="market-product-info"><small>{product.category_name||"TruORGANIC collection"}</small><h3>{product.name}</h3><p>{product.description}</p><div className="market-product-bottom"><b>{money(product.price_kobo)}</b><span>{Number(product.available_quantity)>0?Number(product.available_quantity)+" available":"Out of stock"}</span></div>
-          <button disabled={Number(product.available_quantity)<=0} onClick={()=>addToCart(product)}><Plus size={15}/> Add to cart</button>
+          <button disabled={product.is_demo||Number(product.available_quantity)<=0} onClick={()=>addToCart(product)}>{product.is_demo?"Demo preview only":<><Plus size={15}/> Add to cart</>}</button>
         </div>
       </article>)}
     </div>}
