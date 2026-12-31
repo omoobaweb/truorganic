@@ -5,7 +5,7 @@ type Product = {
   id: string; name: string; slug: string; sku?: string | null; description: string;
   price_kobo: string | number; compare_at_price_kobo?: string | number | null;
   available_quantity: number; category_name?: string | null; category_slug?: string | null;
-  vendor_name?: string; is_demo?: boolean; is_featured?: boolean; images?: Array<{url:string;alt:string}>;
+  vendor_name?: string; is_demo?: boolean; is_featured?: boolean; is_pending?: boolean; price_label?: string; images?: Array<{url:string;alt:string}>;
 };
 type CartLine = { productId: string; quantity: number };
 type Order = {
@@ -15,6 +15,29 @@ type Order = {
 };
 const money = (kobo: string | number) => new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:2}).format(Number(kobo)/100);
 const slugify = (value:string) => value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+
+// A local preview catalogue keeps the storefront useful before PostgreSQL is connected.
+// Demo items are illustrative and cannot be purchased. TruORGANIC-owned listings remain
+// marked as pending until stock and final product details are confirmed.
+const previewProducts: Product[] = [
+  {id:"preview-fertilizer",slug:"truorganic-fertilizer",name:"TruORGANIC Fertilizer",description:"Organically formulated fertilizer supplying nitrogen, potassium, phosphorus and trace elements required for crop growth and development. Stock confirmation is pending.",price_kobo:150000,price_label:"₦1,500 · Draft listing",available_quantity:0,category_name:"Crop Nutrition & Soil Health",is_pending:true,images:[{url:"/assets/truorganic-fertilizer.svg",alt:"Illustrative TruORGANIC Fertilizer catalogue artwork"}]},
+  {id:"preview-fungicide",slug:"truorganic-fungicide",name:"TruORGANIC Fungicide",description:"Helps prevent fungal attacks on crops. Stock confirmation and final product details are pending.",price_kobo:150000,price_label:"₦1,500 · Draft listing",available_quantity:0,category_name:"Crop Protection",is_pending:true,images:[{url:"/assets/truorganic-fungicide.svg",alt:"Illustrative TruORGANIC Fungicide catalogue artwork"}]},
+  {id:"preview-green-vegetable",slug:"truorganic-green-vegetable-solution",name:"TruORGANIC Green Vegetable Solution",description:"A TruORGANIC product listing. Final description, price and availability are being confirmed.",price_kobo:0,price_label:"Price to be confirmed",available_quantity:0,category_name:"Crop Nutrition & Soil Health",is_pending:true,images:[{url:"/assets/truorganic-green-vegetable-solution.svg",alt:"Illustrative TruORGANIC Green Vegetable Solution catalogue artwork"}]},
+  {id:"preview-demo-001",slug:"demo-organic-compost-blend",name:"Organic Compost Blend",description:"Illustrative compost blend for improving soil structure and supporting nutrient-rich growing beds.",price_kobo:280000,available_quantity:24,category_name:"Crop Nutrition & Soil Health",is_demo:true,images:[{url:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=85",alt:"Organic compost demonstration listing"}]},
+  {id:"preview-demo-002",slug:"demo-neem-crop-protection-spray",name:"Neem-Based Crop Protection Spray",description:"Illustrative botanical crop-protection spray concept for catalogue preview.",price_kobo:350000,available_quantity:18,category_name:"Crop Protection",is_demo:true,images:[{url:"https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=85",alt:"Neem crop protection demonstration listing"}]},
+  {id:"preview-demo-003",slug:"demo-liquid-soil-conditioner",name:"Liquid Soil Conditioner",description:"Illustrative liquid soil conditioner concept for demonstration purposes.",price_kobo:250000,available_quantity:20,category_name:"Crop Nutrition & Soil Health",is_demo:true,images:[{url:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85",alt:"Liquid soil conditioner demonstration listing"}]},
+  {id:"preview-demo-004",slug:"demo-bio-fungicide-concentrate",name:"Bio-Fungicide Concentrate",description:"Illustrative biological crop-health product concept. This is not a verified or approved formulation.",price_kobo:420000,available_quantity:15,category_name:"Crop Protection",is_demo:true,images:[{url:"https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=900&q=85",alt:"Bio-fungicide demonstration listing"}]},
+  {id:"preview-demo-005",slug:"demo-organic-foliar-feed",name:"Organic Foliar Feed",description:"Illustrative foliar plant nutrition product concept for catalogue preview.",price_kobo:300000,available_quantity:22,category_name:"Crop Nutrition & Soil Health",is_demo:true,images:[{url:"https://images.unsplash.com/photo-1597362925123-77861d3fbac7?auto=format&fit=crop&w=900&q=85",alt:"Organic foliar feed demonstration listing"}]},
+  {id:"preview-demo-006",slug:"demo-vermicompost",name:"Vermicompost",description:"Illustrative organic soil amendment concept for demonstration purposes.",price_kobo:220000,available_quantity:30,category_name:"Crop Nutrition & Soil Health",is_demo:true,images:[{url:"https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=85",alt:"Vermicompost demonstration listing"}]},
+  {id:"preview-demo-007",slug:"demo-poultry-manure-compost",name:"Poultry Manure Compost",description:"Illustrative compost product concept. Composition and nutrient values are not verified.",price_kobo:200000,available_quantity:26,category_name:"Crop Nutrition & Soil Health",is_demo:true,images:[{url:"https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=900&q=85",alt:"Poultry manure compost demonstration listing"}]},
+  {id:"preview-demo-008",slug:"demo-natural-pest-repellent",name:"Natural Pest Repellent",description:"Illustrative plant-based pest-repellent concept; efficacy and formulation are not verified.",price_kobo:270000,available_quantity:16,category_name:"Crop Protection",is_demo:true,images:[{url:"https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&w=900&q=85",alt:"Natural pest repellent demonstration listing"}]},
+  {id:"preview-demo-009",slug:"demo-seedling-growth-booster",name:"Seedling Growth Booster",description:"Illustrative seedling-care and growth-support product concept.",price_kobo:240000,available_quantity:28,category_name:"Growing & Seedling Care",is_demo:true,images:[{url:"https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=900&q=85",alt:"Seedling growth booster demonstration listing"}]},
+  {id:"preview-demo-010",slug:"demo-soil-enrichment-mix",name:"Soil Enrichment Mix",description:"Illustrative soil enrichment blend concept for demonstration purposes.",price_kobo:320000,available_quantity:19,category_name:"Crop Nutrition & Soil Health",is_demo:true,images:[{url:"https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?auto=format&fit=crop&w=900&q=85",alt:"Soil enrichment demonstration listing"}]}
+];
+const mergePreviewProducts = (live:Product[]) => {
+  const liveSlugs = new Set(live.map(product=>product.slug));
+  return [...live,...previewProducts.filter(product=>!liveSlugs.has(product.slug))];
+};
 
 // Vercel may return an HTML error page when a function fails before its handler runs.
 // Read the body once and only parse it as JSON when it actually contains JSON.
@@ -31,7 +54,7 @@ async function readApiResponse(response:Response):Promise<any> {
 }
 
 export function Marketplace() {
-  const [products,setProducts]=useState<Product[]>([]);
+  const [products,setProducts]=useState<Product[]>(previewProducts);
   const [loading,setLoading]=useState(true);
   const [loadError,setLoadError]=useState("");
   const [search,setSearch]=useState("");
@@ -50,7 +73,7 @@ export function Marketplace() {
       const response=await fetch("/api/products?limit=60");
       const data=await readApiResponse(response);
       if(!response.ok)throw new Error(data.error||"Could not load products.");
-      setProducts(data.products||[]);
+      setProducts(mergePreviewProducts(data.products||[]));
     } catch(error) {setLoadError(error instanceof Error?error.message:"Marketplace is not connected yet.");}
     finally {setLoading(false);}
   }
@@ -97,6 +120,7 @@ export function Marketplace() {
     </div>
     {orderMessage&&<div className="market-notice"><CheckCircle2/>{orderMessage}</div>}
     {orderError&&<div className="market-error">{orderError}</div>}
+    {loadError&&<div className="market-fallback-note" role="status">The live catalogue is not connected yet. Showing all available preview listings below; connect the marketplace database to load and manage live inventory.</div>}
     {cartOpen&&<div className="market-cart">
       <div className="market-cart-head"><div><small>YOUR SELECTION</small><h3>Shopping cart</h3></div><button aria-label="Close cart" onClick={()=>setCartOpen(false)}><X/></button></div>
       {cartProducts.length===0?<p className="market-muted">Your cart is empty. Add a product to get started.</p>:<>
@@ -125,13 +149,13 @@ export function Marketplace() {
       <div className="market-payment-warning">Payment is not active yet. Submitting creates a 30-minute stock reservation only; it does not charge you.</div>
       <button className="market-primary" disabled={submitting||!cart.length}>{submitting?"Reserving order…":"Reserve order · "+money(subtotal)}</button>
     </form>}
-    <div className="market-results-row"><span>{loading?"Loading catalogue…":visible.length+" products"}</span><button onClick={()=>void loadProducts()}><RefreshCw size={14}/> Refresh</button></div>
-    {loading?<div className="market-empty"><Package/><b>Loading the marketplace</b><span>Fetching the latest available products.</span></div>:loadError?<div className="market-empty"><Package/><b>{loadError.toLowerCase().includes("not configured")?"Marketplace setup required":"Marketplace temporarily unavailable"}</b><span>{loadError}</span><button className="market-retry" onClick={()=>void loadProducts()}><RefreshCw size={14}/> Try again</button></div>:visible.length===0?<div className="market-empty"><ShoppingBag/><b>No products published yet</b><span>TruORGANIC administrators can add the first products through the marketplace admin portal.</span><a href="/admin">Open administrator portal ↗</a></div>:<div className="market-product-grid">
+    <div className="market-results-row"><span>{loading?"Loading live catalogue · "+visible.length+" preview items":visible.length+" products"}</span><button onClick={()=>void loadProducts()}><RefreshCw size={14}/> Refresh</button></div>
+    {visible.length===0?<div className="market-empty"><ShoppingBag/><b>No products published yet</b><span>TruORGANIC administrators can add the first products through the marketplace admin portal.</span><a href="/admin">Open administrator portal ↗</a></div>:<div className="market-product-grid">
       {visible.map(product=><article className="market-product" key={product.id}>
         <div className="market-product-image">{product.images?.[0]?.url?<img src={product.images[0].url} alt={product.images[0].alt||product.name} loading="lazy"/>:<div className="market-product-placeholder"><LeafMark/><span>TruORGANIC</span></div>}
           {product.is_demo?<span className="market-featured market-demo">Demo · preview only</span>:product.is_featured&&<span className="market-featured">Featured</span>}</div>
-        <div className="market-product-info"><small>{product.category_name||"TruORGANIC collection"}</small><h3>{product.name}</h3><p>{product.description}</p><div className="market-product-bottom"><b>{money(product.price_kobo)}</b><span>{Number(product.available_quantity)>0?Number(product.available_quantity)+" available":"Out of stock"}</span></div>
-          <button disabled={product.is_demo||Number(product.available_quantity)<=0} onClick={()=>addToCart(product)}>{product.is_demo?"Demo preview only":<><Plus size={15}/> Add to cart</>}</button>
+        <div className="market-product-info"><small>{product.category_name||"TruORGANIC collection"}</small><h3>{product.name}</h3><p>{product.description}</p><div className="market-product-bottom"><b>{product.price_label||money(product.price_kobo)}</b><span>{product.is_pending?"Details being confirmed":Number(product.available_quantity)>0?Number(product.available_quantity)+" available":"Out of stock"}</span></div>
+          <button disabled={product.is_demo||product.is_pending||Number(product.available_quantity)<=0} onClick={()=>addToCart(product)}>{product.is_demo?"Demo preview only":product.is_pending?"Details being confirmed":<><Plus size={15}/> Add to cart</>}</button>
         </div>
       </article>)}
     </div>}

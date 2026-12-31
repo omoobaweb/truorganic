@@ -356,3 +356,6 @@
 @media(max-width:760px){.marketplace-section{padding:48px 20px 68px}.marketplace-layout{grid-template-columns:1fr;gap:28px}.marketplace-sidebar{position:relative;top:auto;grid-row:1;padding:25px}.marketplace-main{grid-row:2}.marketplace-sidebar h1{font-size:30px}.marketplace-catalogue-heading{align-items:start;flex-direction:column}.marketplace-catalogue-heading>span{text-align:left}.market-toolbar{gap:10px}.market-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.marketplace-section{padding-inline:14px}.marketplace-sidebar{padding:22px}.market-product-grid{gap:9px}.market-product-image{height:145px}.market-product-info{padding:12px}.market-product-info h3{font-size:13px}.market-product-info p{font-size:9px;min-height:56px}.market-product-bottom{align-items:flex-start;flex-direction:column;gap:5px}.market-categories{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.market-categories button{white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.market-product,.market-product-image img,.marketplace-sidebar-link{transition:none}}
+
+
+.market-fallback-note{margin:12px 0 4px;padding:12px 15px;border:1px solid #e4dfc4;border-radius:12px;background:#fbf8e9;color:#74652d;font-size:10px;line-height:1.7}
