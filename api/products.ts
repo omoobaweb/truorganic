@@ -14,7 +14,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (category) { values.push(category); clauses.push("c.slug = $" + values.length); }
   values.push(limit); const limitParam = values.length; values.push(offset);
   const sql = "SELECT p.id,p.slug,p.sku,p.name,p.description,p.price_kobo,p.compare_at_price_kobo,p.currency," +
-   "p.stock_quantity-p.reserved_quantity AS available_quantity,p.is_featured,c.name AS category_name,c.slug AS category_slug," +
+   "p.stock_quantity-p.reserved_quantity AS available_quantity,p.is_featured,COALESCE((p.metadata->>'is_demo')::boolean,false) AS is_demo,c.name AS category_name,c.slug AS category_slug," +
    "v.display_name AS vendor_name,COALESCE((SELECT json_agg(json_build_object('url',pi.image_url,'alt',pi.alt_text) ORDER BY pi.sort_order) " +
    "FROM product_images pi WHERE pi.product_id=p.id),'[]'::json) AS images " +
    "FROM products p JOIN vendors v ON v.id=p.vendor_id LEFT JOIN categories c ON c.id=p.category_id " +
