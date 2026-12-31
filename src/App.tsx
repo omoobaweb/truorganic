@@ -1,7 +1,7 @@
 import {useState,type FormEvent} from 'react';
 import {AdminPortal} from './Marketplace';
 import {SitePage} from './SitePages';
-import {ShoppingBag,Leaf,Users,HeartPulse,Wheat,Landmark,Laptop,BookOpen,Sprout,Menu,X,MapPin,CheckCircle2,Mail,Handshake,CloudSun,ClipboardCheck,GraduationCap,Globe2} from 'lucide-react';
+import {Leaf,Users,HeartPulse,Wheat,Landmark,Laptop,BookOpen,Sprout,Menu,X,MapPin,CheckCircle2,Mail,Handshake,CloudSun,ClipboardCheck,GraduationCap,Globe2} from 'lucide-react';
 const themes: [string, typeof Users, string, string][]=[
 ['01',Users,"Youth & Women’s Empowerment",'Building leadership, entrepreneurial, technical and digital capabilities.'],
 ['02',Sprout,'Enterprise & Economic Empowerment','Helping emerging businesses formalise, access markets and grow sustainably.'],
