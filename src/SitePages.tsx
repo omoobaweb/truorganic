@@ -33,7 +33,7 @@ const focus = [
   [Laptop,"Digital Inclusion and Innovation","Expanding digital skills and access to appropriate technologies."],
   [BookOpen,"Research, Advocacy and Partnerships","Generating knowledge and building partnerships for lasting change."]
 ] as const;
-function PageFrame({eyebrow,title,lead,children}:{eyebrow:string;title:string;lead:string;children:ReactNode}) {
+function PageFrame({eyebrow,title,lead,children}:{eyebrow:string;title:ReactNode;lead:string;children:ReactNode}) {
   return <><SiteHeader/><main className="inner-page"><section className="inner-hero"><small>{eyebrow}</small><h1>{title}</h1><p>{lead}</p></section>{children}</main><SiteFooter/></>;
 }
 function AboutPage(){return <PageFrame eyebrow="ABOUT TRUORGANIC" title={<>Empowering people.<br/><em>Transforming communities.</em></>} lead="TruORGANIC Initiative for Social and Communities Development is a social impact organisation advancing sustainable agriculture, climate resilience and inclusive community development across Nigeria.">
