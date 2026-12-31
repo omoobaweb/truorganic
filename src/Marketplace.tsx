@@ -86,11 +86,9 @@ export function Marketplace() {
   }
 
   return <section className="marketplace-section" id="marketplace">
-    <div className="marketplace-heading">
-      <div><small>TRUORGANIC MARKETPLACE</small><h2>Good products.<br/><em>Stronger livelihoods.</em></h2><p>Discover products curated by TruORGANIC. The marketplace is opening with a centrally managed catalogue, with room for approved farmers and cooperatives to join in future.</p></div>
-      <div className="marketplace-assurance"><ShieldCheck/><b>Curated by TruORGANIC</b><span>Launch catalogue · Nigeria</span></div>
-    </div>
-    <p className="market-muted">Demo listings are clearly marked for catalogue preview only. Their prices and stock are illustrative and they cannot be purchased.</p>
+    <div className="marketplace-layout">
+      <div className="marketplace-main">
+        <p className="market-muted">Demo listings are clearly marked for catalogue preview only. Their prices and stock are illustrative and they cannot be purchased.</p>
     <div className="market-toolbar">
       <label className="market-search"><Search/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search products and categories"/></label>
       <div className="market-categories">{categories.map(value=><button key={value} className={category===value?"active":""} onClick={()=>setCategory(value)}>{value==="all"?"All products":value}</button>)}</div>
@@ -136,6 +134,14 @@ export function Marketplace() {
         </div>
       </article>)}
     </div>}
+      </div>
+      <aside className="marketplace-sidebar">
+        <div className="marketplace-heading">
+          <div><small>TRUORGANIC MARKETPLACE</small><h2>Good products.<br/><em>Stronger livelihoods.</em></h2><p>Discover products curated by TruORGANIC. The marketplace is opening with a centrally managed catalogue, with room for approved farmers and cooperatives to join in future.</p></div>
+          <div className="marketplace-assurance"><ShieldCheck/><b>Curated by TruORGANIC</b><span>Launch catalogue · Nigeria</span></div>
+        </div>
+      </aside>
+    </div>
   </section>;
 }
 
