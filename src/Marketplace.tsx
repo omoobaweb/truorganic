@@ -34,6 +34,12 @@ const previewProducts: Product[] = [
   {id:"preview-demo-009",slug:"demo-seedling-growth-booster",name:"Seedling Growth Booster",description:"Illustrative seedling-care and growth-support product concept.",price_kobo:240000,available_quantity:28,category_name:"Growing & Seedling Care",is_demo:true,images:[{url:"https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=900&q=85",alt:"Seedling growth booster demonstration listing"}]},
   {id:"preview-demo-010",slug:"demo-soil-enrichment-mix",name:"Soil Enrichment Mix",description:"Illustrative soil enrichment blend concept for demonstration purposes.",price_kobo:320000,available_quantity:19,category_name:"Crop Nutrition & Soil Health",is_demo:true,images:[{url:"https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?auto=format&fit=crop&w=900&q=85",alt:"Soil enrichment demonstration listing"}]}
 ];
+const localProductImages: Record<string,{url:string;alt:string}> = {
+  "truorganic-fungicide": {url:"/assets/products/truorganic-fungicide.webp",alt:"TruORGANIC natural fungicide bottle photographed in a greenhouse"},
+  "truorganic-green-vegetable-solution": {url:"/assets/products/green-vegetable-solution.webp",alt:"TruORGANIC Green Vegetable Solution product bottles"}
+};
+const productImage = (product:Product) => product.images?.[0] ?? localProductImages[product.slug];
+
 const mergePreviewProducts = (live:Product[]) => {
   const liveSlugs = new Set(live.map(product=>product.slug));
   return [...live,...previewProducts.filter(product=>!liveSlugs.has(product.slug))];
@@ -152,7 +158,7 @@ export function Marketplace() {
     <div className="market-results-row"><span>{loading?"Loading live catalogue · "+visible.length+" preview items":visible.length+" products"}</span><button onClick={()=>void loadProducts()}><RefreshCw size={14}/> Refresh</button></div>
     {visible.length===0?<div className="market-empty"><ShoppingBag/><b>No products published yet</b><span>TruORGANIC administrators can add the first products through the marketplace admin portal.</span><a href="/admin">Open administrator portal ↗</a></div>:<div className="market-product-grid">
       {visible.map(product=><article className="market-product" key={product.id}>
-        <div className="market-product-image">{product.images?.[0]?.url?<img src={product.images[0].url} alt={product.images[0].alt||product.name} loading="lazy"/>:<div className="market-product-placeholder"><LeafMark/><span>TruORGANIC</span></div>}
+        <div className="market-product-image">{productImage(product)?.url?<img src={productImage(product)!.url} alt={productImage(product)!.alt||product.name} loading="lazy"/>:<div className="market-product-placeholder"><LeafMark/><span>TruORGANIC</span></div>}
           {product.is_demo?<span className="market-featured market-demo">Demo · preview only</span>:product.is_featured&&<span className="market-featured">Featured</span>}</div>
         <div className="market-product-info"><small>{product.category_name||"TruORGANIC collection"}</small><h3>{product.name}</h3><p>{product.description}</p><div className="market-product-bottom"><b>{product.price_label||money(product.price_kobo)}</b><span>{product.is_pending?"Details being confirmed":Number(product.available_quantity)>0?Number(product.available_quantity)+" available":"Out of stock"}</span></div>
           <button disabled={product.is_demo||product.is_pending||Number(product.available_quantity)<=0} onClick={()=>addToCart(product)}>{product.is_demo?"Demo preview only":product.is_pending?"Details being confirmed":<><Plus size={15}/> Add to cart</>}</button>
