@@ -35,6 +35,7 @@ const previewProducts: Product[] = [
   {id:"preview-demo-010",slug:"demo-soil-enrichment-mix",name:"Soil Enrichment Mix",description:"Illustrative soil enrichment blend concept for demonstration purposes.",price_kobo:320000,available_quantity:19,category_name:"Crop Nutrition & Soil Health",is_demo:true,images:[{url:"https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?auto=format&fit=crop&w=900&q=85",alt:"Soil enrichment demonstration listing"}]}
 ];
 const localProductImages: Record<string,{url:string;alt:string}> = {
+  "truorganic-fertilizer": {url:"https://images.unsplash.com/photo-1757670919588-1fe3b3df3dfa?auto=format&fit=crop&fm=jpg&q=80&w=900",alt:"Illustrative close-up of organic fertilizer granules; not a photograph of TruORGANIC packaging"},
   "truorganic-fungicide": {url:"/assets/products/truorganic-fungicide.webp",alt:"TruORGANIC natural fungicide bottle photographed in a greenhouse"},
   "truorganic-green-vegetable-solution": {url:"/assets/products/green-vegetable-solution.webp",alt:"TruORGANIC Green Vegetable Solution product bottles"}
 };
